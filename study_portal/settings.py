@@ -83,7 +83,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'study_portal_db',
         'USER': 'root',
-        'PASSWORD': 'Madhu@2007',
+        'PASSWORD': 'Kanish@2007',
         'HOST': '127.0.0.1',
         'PORT': '3306',
     }
@@ -135,3 +135,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'study_materials'
