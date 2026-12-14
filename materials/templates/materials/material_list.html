@@ -1,0 +1,45 @@
+<!DOCTYPE html><html>
+<head>
+    <title>Study Materials</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            padding: 30px;
+        }    h1 {
+        text-align: center;
+        color: #23395d;
+    }
+
+    .material {
+        background: white;
+        padding: 20px;
+        margin: 15px auto;
+        max-width: 650px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    a {
+        color: #1769aa;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+<body><h1>Available Study Materials</h1>{% for material in materials %}
+
+<div class="material">
+    <h2>{{ material.title }}</h2>
+    <p>{{ material.description }}</p>
+    <p><b>Subject:</b> {{ material.subject }}</p>
+    <p><b>Uploaded:</b> {{ material.uploaded_at }}</p><a href="{{ material.pdf_file.url }}" target="_blank">
+    View / Download PDF
+</a>
+
+</div>
+{% empty %}
+<p style="text-align:center;">No study materials available yet.</p>
+{% endfor %}</body>
+</html>

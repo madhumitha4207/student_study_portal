@@ -1,23 +1,26 @@
+from django.contrib import admin
+from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.contrib import admin
-from django.urls import include, path
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+# Django Admin
+path('admin/', admin.site.urls),
 
-    # Admin Panel
-    path('api/admin/', include('adminpanel.urls')),
+# Admin Panel
+path('api/admin/', include('adminpanel.urls')),
 
-    # Materials API
-    path('api/materials/', include('materials.urls')),
+# Study Materials
+path('api/materials/', include('materials.urls')),
 
-    # Student Panel
-    path('api/student/', include('studentpanel.urls')),
+# Student Panel
+path('api/student/', include('studentpanel.urls')),
 
-    # Accounts
-    path('accounts/', include('accounts.urls')),
+# Accounts
+path('accounts/', include('accounts.urls')),
+
 ]
+
 
 if settings.DEBUG:
     urlpatterns += static(

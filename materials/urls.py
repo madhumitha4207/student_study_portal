@@ -1,7 +1,30 @@
 from django.urls import path
-from .views import StudyMaterialDetailView, StudyMaterialListCreateView
+from . import views
 
 urlpatterns = [
-    path("", StudyMaterialListCreateView.as_view(), name="material-list-create"),
-    path("<int:pk>/", StudyMaterialDetailView.as_view(), name="material-detail"),
+    # API URLs
+    path(
+        "",
+        views.StudyMaterialListCreateView.as_view(),
+        name="material-list-create"
+    ),
+
+    path(
+        "<int:pk>/",
+        views.StudyMaterialDetailView.as_view(),
+        name="material-detail"
+    ),
+
+    # Web URLs
+    path(
+        "page/",
+        views.material_list,
+        name="material_list"
+    ),
+
+    path(
+        "page/<int:id>/",
+        views.material_detail,
+        name="material_detail"
+    ),
 ]
