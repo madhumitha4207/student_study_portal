@@ -83,7 +83,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'study_portal_db',
         'USER': 'root',
-        'PASSWORD': 'Kanish@2007',
+        'PASSWORD': 'Madhu@2007',
         'HOST': '127.0.0.1',
         'PORT': '3306',
     }
