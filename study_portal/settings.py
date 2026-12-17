@@ -84,7 +84,11 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'study_portal_db',
         'USER': 'root',
+<<<<<<< HEAD
         'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+=======
+        'PASSWORD': 'Madhu@2007',
+>>>>>>> be8e49c (Backend backup before React frontend)
         'HOST': '127.0.0.1',
         'PORT': '3306',
     }
