@@ -5,9 +5,9 @@ import Navbar from './components/navbar';
 import ProtectedRoute from './components/protectedroute';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
+import MaterialsPage from './pages/materials/MaterialsPage';
 import './styles/themes.css';
 
-// Simple placeholders for other team members
 const PlaceholderPage = ({ title }) => (
   <div className="card">
     <h2>{title}</h2>
@@ -17,12 +17,16 @@ const PlaceholderPage = ({ title }) => (
   </div>
 );
 
-function AppLayout({ user, setUser, children }) {
+function AppLayout({ user, setUser, searchQuery, setSearchQuery, children }) {
   return (
     <div className="app-layout">
       <Sidebar user={user} setUser={setUser} />
       <div className="main-section">
-        <Navbar user={user} />
+        <Navbar
+          user={user}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+        />
         <main className="main-content">{children}</main>
       </div>
     </div>
@@ -31,6 +35,7 @@ function AppLayout({ user, setUser, children }) {
 
 function App() {
   const [user, setUser] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     const saved = localStorage.getItem('user');
@@ -47,7 +52,12 @@ function App() {
           path="/student"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
                 <PlaceholderPage title="Student Dashboard" />
               </AppLayout>
             </ProtectedRoute>
@@ -58,7 +68,12 @@ function App() {
           path="/admin"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
                 <PlaceholderPage title="Admin Dashboard" />
               </AppLayout>
             </ProtectedRoute>
@@ -68,11 +83,17 @@ function App() {
         <Route
           path="/materials"
           element={
-            <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
-                <PlaceholderPage title="Study Materials" />
-              </AppLayout>
-            </ProtectedRoute>
+            <AppLayout
+              user={user}
+              setUser={setUser}
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+            >
+              <MaterialsPage
+                externalSearchQuery={searchQuery}
+                onExternalSearchChange={setSearchQuery}
+              />
+            </AppLayout>
           }
         />
 
@@ -80,7 +101,12 @@ function App() {
           path="/extras"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
                 <PlaceholderPage title="Bookmarks & Requests" />
               </AppLayout>
             </ProtectedRoute>
