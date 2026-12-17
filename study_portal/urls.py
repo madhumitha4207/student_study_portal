@@ -17,6 +17,8 @@ urlpatterns = [
 
     # Accounts
     path('accounts/', include('accounts.urls')),
+    # Person 5 - Extras
+    path('api/extras/', include('extras.urls')),
 ]
 
 if settings.DEBUG:
