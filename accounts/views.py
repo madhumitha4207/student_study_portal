@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from rest_framework.authtoken.models import Token
 
 # --- Unnoda Pazhaya HTML Views (Edhuvum Maarala) ---
 def register_view(request):
@@ -92,24 +93,39 @@ def api_register(request):
     return JsonResponse({'error': 'Only POST method allowed'}, status=405)
 
 @csrf_exempt
+
+@csrf_exempt
 def api_login(request):
     if request.method == 'POST':
         try:
             data = json.loads(request.body)
         except json.JSONDecodeError:
             return JsonResponse({'error': 'Invalid JSON'}, status=400)
-            
-        user = authenticate(username=data.get('username'), password=data.get('password'))
+
+        user = authenticate(
+            username=data.get('username'),
+            password=data.get('password')
+        )
+
         if user is not None:
-            login(request, user)
+            token, created = Token.objects.get_or_create(user=user)
+
             return JsonResponse({
                 'status': 'OK',
                 'message': 'Login successful',
                 'username': user.username,
-                'is_staff': user.is_staff
+                'is_staff': user.is_staff,
+                'token': token.key
             }, status=200)
-        return JsonResponse({'error': 'Invalid username or password'}, status=401)
-    return JsonResponse({'error': 'Only POST method allowed'}, status=405)
+
+        return JsonResponse({
+            'error': 'Invalid username or password'
+        }, status=401)
+
+    return JsonResponse({
+        'error': 'Only POST method allowed'
+    }, status=405)
+
 
 def api_profile(request):
     if request.user.is_authenticated:
