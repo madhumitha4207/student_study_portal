@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 
-function Navbar({ user }) {
+function Navbar({ user, searchQuery = '', setSearchQuery }) {
   return (
     <header className="topbar">
       <input
         type="text"
         className="search-input"
         placeholder="Search materials, subjects..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery && setSearchQuery(e.target.value)}
       />
 
       <div className="topbar-right">

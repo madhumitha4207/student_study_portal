@@ -25,4 +25,4 @@ class StudyMaterialDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = StudyMaterial.objects.select_related("subject", "uploaded_by").all()
     serializer_class = StudyMaterialSerializer
     permission_classes = [permissions.AllowAny]
-    parser_classes = [MultiPartParser, FormParser]=
+    parser_classes = [MultiPartParser, FormParser]
