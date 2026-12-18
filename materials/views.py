@@ -6,26 +6,31 @@ from .models import StudyMaterial
 from .serializers import StudyMaterialSerializer
 
 
-# API Permissions
 class IsAdminOrReadOnly(permissions.BasePermission):
+
     def has_permission(self, request, view):
+
         if request.method in permissions.SAFE_METHODS:
             return bool(request.user and request.user.is_authenticated)
 
         return bool(
             request.user
             and request.user.is_authenticated
-            and (request.user.is_staff or getattr(request.user, "role", "") == "admin")
+            and (
+                request.user.is_staff
+                or getattr(request.user, "role", "") == "admin"
+            )
         )
 
 
-# API: List and Create
 class StudyMaterialListCreateView(generics.ListCreateAPIView):
+
     serializer_class = StudyMaterialSerializer
-    permission_classes = [IsAdminOrReadOnly]
+    permission_classes = [permissions.AllowAny]
     parser_classes = [MultiPartParser, FormParser]
 
     def get_queryset(self):
+
         queryset = StudyMaterial.objects.select_related(
             "subject", "uploaded_by"
         ).all()
@@ -38,11 +43,13 @@ class StudyMaterialListCreateView(generics.ListCreateAPIView):
         return queryset.order_by("-uploaded_at")
 
     def perform_create(self, serializer):
-        serializer.save(uploaded_by=self.request.user)
+
+        user = self.request.user if self.request.user.is_authenticated else None
+        serializer.save(uploaded_by=user)
 
 
-# API: Retrieve, Update and Delete
 class StudyMaterialDetailView(generics.RetrieveUpdateDestroyAPIView):
+
     queryset = StudyMaterial.objects.select_related(
         "subject", "uploaded_by"
     ).all()
@@ -52,8 +59,8 @@ class StudyMaterialDetailView(generics.RetrieveUpdateDestroyAPIView):
     parser_classes = [MultiPartParser, FormParser]
 
 
-# Web: List Materials
 def material_list(request):
+
     materials = StudyMaterial.objects.all().order_by("-uploaded_at")
 
     return render(request, "materials/material_list.html", {
@@ -61,8 +68,8 @@ def material_list(request):
     })
 
 
-# Web: Material Details
 def material_detail(request, id):
+
     material = get_object_or_404(StudyMaterial, id=id)
 
     return render(request, "materials/material_detail.html", {
