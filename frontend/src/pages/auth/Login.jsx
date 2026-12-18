@@ -12,7 +12,7 @@ function Login({ setUser }) {
     e.preventDefault();
     setError('');
     try {
-      const res = await api.post('/api/accounts/api/login/', { username, password });
+      const res = await api.post('/api/accounts/login/', { username, password });
       const userData = res.data.user || { username, is_staff: false };
       localStorage.setItem('user', JSON.stringify(userData));
       setUser(userData);
