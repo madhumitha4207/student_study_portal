@@ -11,7 +11,7 @@ function Register() {
     e.preventDefault();
     setError('');
     try {
-      await api.post('/api/accounts/register/', form);
+      await api.post('/accounts/api/register/', form);
       navigate('/login');
     } catch (err) {
       setError('Registration failed. Please check your details.');
