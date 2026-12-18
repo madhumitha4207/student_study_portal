@@ -1,6 +1,5 @@
 
 import json
-
 from django.shortcuts import render, redirect
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -8,9 +7,12 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from rest_framework.authtoken.models import Token
 
 
 # HTML Authentication Views
+
+# --- Unnoda Pazhaya HTML Views (Edhuvum Maarala) ---
 
 def register_view(request):
     if request.method == 'POST':
@@ -28,7 +30,7 @@ def register_view(request):
             messages.error(request, "Username already exists!")
             return redirect('register')
 
-        user = User.objects.create_user(
+        User.objects.create_user(
             username=username,
             email=email,
             password=password,
@@ -125,23 +127,23 @@ def api_login(request):
         )
 
         if user is not None:
-            login(request, user)
+            token, created = Token.objects.get_or_create(user=user)
+
             return JsonResponse({
                 'status': 'OK',
                 'message': 'Login successful',
                 'username': user.username,
-                'is_staff': user.is_staff
+                'is_staff': user.is_staff,
+                'token': token.key
             }, status=200)
 
-        return JsonResponse(
-            {'error': 'Invalid username or password'},
-            status=401
-        )
+        return JsonResponse({
+            'error': 'Invalid username or password'
+        }, status=401)
 
-    return JsonResponse(
-        {'error': 'Only POST method allowed'},
-        status=405
-    )
+    return JsonResponse({
+        'error': 'Only POST method allowed'
+    }, status=405)
 
 
 def api_profile(request):
@@ -166,7 +168,6 @@ def api_logout(request):
             'message': 'Logged out successfully'
         }, status=200)
 
-    return JsonResponse(
-        {'error': 'Only POST method allowed'},
-        status=405
-    )
+    return JsonResponse({
+        'error': 'Only POST method allowed'
+    }, status=405)

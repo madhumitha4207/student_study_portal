@@ -7,13 +7,16 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls),
 
+    # Admin Panel
+    path('api/admin/', include('adminpanel.urls')),
+
     # Materials
     path('api/materials/', include('materials.urls')),
 
     # Student Panel
     path('api/student/', include('studentpanel.urls')),
 
-    # Person 1 - HTML Authentication
+    # HTML Authentication
     path('accounts/', include('accounts.urls')),
 
     # React Authentication API

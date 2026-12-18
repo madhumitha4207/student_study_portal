@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../../services/api';
@@ -11,13 +12,25 @@ function Login({ setUser }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
+
     try {
-      const res = await api.post('/api/accounts/login/', { username, password });
-      const userData = res.data.user || { username, is_staff: false };
+      const res = await api.post('/accounts/api/login/', {
+        username,
+        password,
+      });
+
+      const userData = res.data.user || {
+        username,
+        is_staff: res.data.is_staff || false,
+        token: res.data.token,
+      };
+
       localStorage.setItem('user', JSON.stringify(userData));
       setUser(userData);
+
       navigate(userData.is_staff ? '/admin' : '/student');
     } catch (err) {
+      console.error('Login error:', err);
       setError('Invalid username or password.');
     }
   };
@@ -25,13 +38,28 @@ function Login({ setUser }) {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2 style={{ marginBottom: '8px', textAlign: 'center' }}>Welcome Back</h2>
-        <p style={{ color: 'var(--text-muted)', fontSize: '14px', textAlign: 'center', marginBottom: '24px' }}>
+        <h2 style={{ marginBottom: '8px', textAlign: 'center' }}>
+          Welcome Back
+        </h2>
+
+        <p style={{
+          color: 'var(--text-muted)',
+          fontSize: '14px',
+          textAlign: 'center',
+          marginBottom: '24px'
+        }}>
           Login to your Study Portal
         </p>
 
         {error && (
-          <div style={{ background: '#fee2e2', color: '#b91c1c', padding: '10px', borderRadius: '8px', marginBottom: '16px', fontSize: '13px' }}>
+          <div style={{
+            background: '#fee2e2',
+            color: '#b91c1c',
+            padding: '10px',
+            borderRadius: '8px',
+            marginBottom: '16px',
+            fontSize: '13px'
+          }}>
             {error}
           </div>
         )}
@@ -59,13 +87,30 @@ function Login({ setUser }) {
             />
           </div>
 
-          <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '8px' }}>
+          <button
+            type="submit"
+            className="btn-primary"
+            style={{ width: '100%', marginTop: '8px' }}
+          >
             Login
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '14px' }}>
-          New here? <Link to="/register" style={{ color: 'var(--text-deep-green)', fontWeight: '600' }}>Register</Link>
+        <p style={{
+          textAlign: 'center',
+          marginTop: '16px',
+          fontSize: '14px'
+        }}>
+          New here?{' '}
+          <Link
+            to="/register"
+            style={{
+              color: 'var(--text-deep-green)',
+              fontWeight: '600'
+            }}
+          >
+            Register
+          </Link>
         </p>
       </div>
     </div>

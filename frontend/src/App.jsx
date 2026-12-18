@@ -20,6 +20,8 @@ import SemesterMaterials from './pages/student/SemesterMaterials';
 import StudyMaterials from './pages/student/StudyMaterials';
 import MaterialDetails from './pages/student/MaterialDetails';
 
+import MaterialsPage from './pages/materials/MaterialsPage';
+
 import './styles/themes.css';
 import './styles/student.css';
 
@@ -32,14 +34,27 @@ const PlaceholderPage = ({ title }) => (
   </div>
 );
 
-function AppLayout({ user, setUser, children }) {
+function AppLayout({
+  user,
+  setUser,
+  searchQuery,
+  setSearchQuery,
+  children,
+}) {
   return (
     <div className="app-layout">
       <Sidebar user={user} setUser={setUser} />
 
       <div className="main-section">
-        <Navbar user={user} />
-        <main className="main-content">{children}</main>
+        <Navbar
+          user={user}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+        />
+
+        <main className="main-content">
+          {children}
+        </main>
       </div>
     </div>
   );
@@ -47,10 +62,12 @@ function AppLayout({ user, setUser, children }) {
 
 function App() {
   const [user, setUser] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem('user');
+
       if (saved) {
         setUser(JSON.parse(saved));
       }
@@ -63,7 +80,7 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* Authentication - Person 1 */}
+        {/* Authentication */}
         <Route
           path="/login"
           element={<Login setUser={setUser} />}
@@ -74,33 +91,34 @@ function App() {
           element={<Register />}
         />
 
-        {/* Person 4 - Student Dashboard */}
+        {/* Student Dashboard */}
         <Route
-  path="/student"
-  element={
-    <ProtectedRoute user={user}>
-      <AppLayout user={user} setUser={setUser}>
-        <StudentDashboard />
-      </AppLayout>
-    </ProtectedRoute>
-  }
-/>
-
-        <Route
-  path="/student/subjects"
-  element={
-    <ProtectedRoute user={user}>
-      <AppLayout user={user} setUser={setUser}>
-        <Subjects />
-      </AppLayout>
-    </ProtectedRoute>
-  }
-/>
-        <Route
-          path="/student/subjects/:id"
+          path="/student"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
+                <StudentDashboard />
+              </AppLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Student Subjects */}
+        <Route
+          path="/student/subjects"
+          element={
+            <ProtectedRoute user={user}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
                 <Subjects />
               </AppLayout>
             </ProtectedRoute>
@@ -108,21 +126,49 @@ function App() {
         />
 
         <Route
+          path="/student/subjects/:id"
+          element={
+            <ProtectedRoute user={user}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
+                <Subjects />
+              </AppLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Semester-wise Materials */}
+        <Route
           path="/student/semesters"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
                 <SemesterMaterials />
               </AppLayout>
             </ProtectedRoute>
           }
         />
 
+        {/* Student Study Materials */}
         <Route
           path="/student/materials"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
                 <StudyMaterials />
               </AppLayout>
             </ProtectedRoute>
@@ -133,56 +179,86 @@ function App() {
           path="/student/materials/:id"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
                 <MaterialDetails />
               </AppLayout>
             </ProtectedRoute>
           }
         />
 
-        {/* Shared materials link - Admin uses Person 3's module */}
+        {/* Shared Materials Page */}
         <Route
           path="/materials"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
-                {user?.is_staff
-                  ? <PlaceholderPage title="Materials Management" />
-                  : <StudyMaterials />}
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
+                {user?.is_staff ? (
+                  <MaterialsPage
+                    externalSearchQuery={searchQuery}
+                    onExternalSearchChange={setSearchQuery}
+                  />
+                ) : (
+                  <StudyMaterials />
+                )}
               </AppLayout>
             </ProtectedRoute>
           }
         />
 
-        {/* Person 2 - Admin */}
+        {/* Admin Dashboard */}
         <Route
           path="/admin"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
                 <PlaceholderPage title="Admin Dashboard" />
               </AppLayout>
             </ProtectedRoute>
           }
         />
 
-        {/* Person 5 - Extras */}
+        {/* Student Engagement */}
         <Route
           path="/extras"
           element={
             <ProtectedRoute user={user}>
-              <AppLayout user={user} setUser={setUser}>
-                <PlaceholderPage title="Student Engagement" />
+              <AppLayout
+                user={user}
+                setUser={setUser}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+              >
+                <PlaceholderPage title="Bookmarks & Requests" />
               </AppLayout>
             </ProtectedRoute>
           }
         />
 
+        {/* Default Navigation */}
         <Route
           path="*"
           element={
             <Navigate
-              to={user ? (user.is_staff ? '/admin' : '/student') : '/login'}
+              to={
+                user
+                  ? (user.is_staff ? '/admin' : '/student')
+                  : '/login'
+              }
               replace
             />
           }
