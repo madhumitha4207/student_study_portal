@@ -1,0 +1,364 @@
+/* ==============================
+   ADMIN DASHBOARD
+============================== */
+
+.admin-dashboard {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* ==============================
+   WELCOME SECTION
+============================== */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 35px;
+    margin-bottom: 30px;
+    background: linear-gradient(120deg, #eeeaff, #f5f2ff);
+    border-radius: 22px;
+    box-shadow: 0 5px 20px rgba(80, 65, 140, 0.06);
+}
+
+.welcome-section h1 {
+    font-size: 30px;
+    color: #302b50;
+    margin: 0 0 10px;
+    font-weight: 700;
+}
+
+.welcome-section p {
+    color: #77718d;
+    font-size: 15px;
+    margin: 0;
+}
+
+.welcome-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8270c9;
+    background: white;
+    border-radius: 22px;
+}
+
+/* ==============================
+   ERROR MESSAGE
+============================== */
+
+.dashboard-error {
+    background: #fff0f0;
+    color: #c0392b;
+    padding: 13px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   STATISTICS GRID
+============================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 38px;
+}
+
+.admin-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(50, 40, 90, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid #f0edf8;
+}
+
+.admin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 25px rgba(50, 40, 90, 0.12);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+}
+
+.student-stat .stat-icon {
+    background: #eee8ff;
+    color: #8065c9;
+}
+
+.department-stat .stat-icon {
+    background: #e2f6ee;
+    color: #55a789;
+}
+
+.subject-stat .stat-icon {
+    background: #fff0df;
+    color: #dc9a50;
+}
+
+.admin-card h3 {
+    font-size: 15px;
+    color: #77718d;
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+
+.admin-card h1 {
+    font-size: 32px;
+    color: #302b50;
+    margin: 0 0 5px;
+    font-weight: 700;
+}
+
+.admin-card p {
+    font-size: 13px;
+    color: #9993aa;
+    margin: 0;
+}
+
+/* ==============================
+   SECTION TITLE
+============================== */
+
+.section-title {
+    font-size: 21px;
+    color: #302b50;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   MANAGEMENT GRID
+============================== */
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 38px;
+}
+
+.management-card {
+    background: #ffffff;
+    padding: 28px 22px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #f0edf8;
+    box-shadow: 0 4px 18px rgba(50, 40, 90, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.management-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 25px rgba(50, 40, 90, 0.12);
+}
+
+.management-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee8ff;
+    color: #8065c9;
+    border-radius: 18px;
+    margin: 0 auto 18px;
+}
+
+.management-card:nth-child(2) .management-icon {
+    background: #e2f6ee;
+    color: #55a789;
+}
+
+.management-card:nth-child(3) .management-icon {
+    background: #fff0df;
+    color: #dc9a50;
+}
+
+.management-card h3 {
+    font-size: 17px;
+    color: #302b50;
+    margin-bottom: 10px;
+}
+
+.management-card p {
+    color: #858095;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+    margin-bottom: 18px;
+}
+
+.management-card a {
+    text-decoration: none;
+}
+
+.management-card button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #8270c9;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.management-card button:hover {
+    background: #6c58b5;
+}
+
+/* ==============================
+   RECENT ACTIVITY
+============================== */
+
+.activity-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #8270c9;
+}
+
+.activity-heading .section-title {
+    margin-bottom: 18px;
+}
+
+.recent-activity {
+    background: #ffffff;
+    padding: 10px 22px;
+    border-radius: 18px;
+    border: 1px solid #f0edf8;
+    box-shadow: 0 4px 18px rgba(50, 40, 90, 0.06);
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 5px;
+    border-bottom: 1px solid #f0edf5;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+}
+
+.student-activity {
+    background: #eee8ff;
+    color: #8065c9;
+}
+
+.department-activity {
+    background: #e2f6ee;
+    color: #55a789;
+}
+
+.subject-activity {
+    background: #fff0df;
+    color: #dc9a50;
+}
+
+.activity-details {
+    flex: 1;
+}
+
+.activity-details h4 {
+    color: #302b50;
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.activity-details p {
+    color: #9993aa;
+    font-size: 12px;
+    margin: 0;
+}
+
+.activity-date {
+    background: #f3f0fc;
+    color: #8270c9;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1000px) {
+    .dashboard-stats,
+    .management-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-dashboard {
+        padding: 15px;
+    }
+
+    .welcome-section {
+        padding: 22px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .dashboard-stats,
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-card {
+        padding: 20px;
+    }
+
+    .activity-item {
+        gap: 10px;
+    }
+
+    .activity-date {
+        font-size: 10px;
+        padding: 6px 8px;
+    }
+}
