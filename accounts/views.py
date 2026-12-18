@@ -93,8 +93,6 @@ def api_register(request):
     return JsonResponse({'error': 'Only POST method allowed'}, status=405)
 
 @csrf_exempt
-
-@csrf_exempt
 def api_login(request):
     if request.method == 'POST':
         try:
