@@ -153,6 +153,8 @@ def search_materials(request):
 
 
 # 5. VIEW ALL SUBJECTS
+
+# 5. VIEW ALL SUBJECTS
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def subject_list(request):
@@ -165,15 +167,47 @@ def subject_list(request):
             'message': 'Subject model or relationship is not available yet.'
         }, status=503)
 
-    subjects = subject_model.objects.all()
+    # Find the semester field in the Subject model
+    semester_field = None
 
+    possible_fields = [
+        'semester',
+        'semester_number',
+        'semester_name'
+    ]
+
+    for field_name in possible_fields:
+        try:
+            subject_model._meta.get_field(field_name)
+            semester_field = field_name
+            break
+        except Exception:
+            continue
+
+    subjects = subject_model.objects.all()
     subject_data = []
 
     for subject in subjects:
-        subject_data.append({
+
+        subject_info = {
             'id': subject.pk,
-            'name': str(subject)
-        })
+            'name': str(subject),
+            'semester': None
+        }
+
+        if semester_field:
+            field = subject_model._meta.get_field(semester_field)
+
+            if field.is_relation:
+                subject_info['semester'] = getattr(
+                    subject, f'{semester_field}_id'
+                )
+            else:
+                subject_info['semester'] = getattr(
+                    subject, semester_field
+                )
+
+        subject_data.append(subject_info)
 
     return Response({
         'status': 'success',
@@ -242,10 +276,7 @@ def download_material(request, pk):
             'message': 'StudyMaterial model is not available locally yet.'
         }, status=503)
 
-    material = get_object_or_404(
-        material_model,
-        pk=pk
-    )
+    material = get_object_or_404(material_model, pk=pk)
 
     pdf = getattr(material, 'pdf_file', None)
 
@@ -256,6 +287,10 @@ def download_material(request, pk):
         }, status=404)
 
     try:
+        print("PDF name:", pdf.name)
+        print("PDF exists:", pdf.storage.exists(pdf.name))
+        print("PDF path:", pdf.path)
+
         pdf.open('rb')
 
         return FileResponse(
@@ -265,8 +300,9 @@ def download_material(request, pk):
             content_type='application/pdf'
         )
 
-    except Exception:
+    except Exception as e:
+        print("DOWNLOAD ERROR:", repr(e))
         return Response({
             'status': 'error',
-            'message': 'Unable to download this PDF.'
+            'message': str(e)
         }, status=500)

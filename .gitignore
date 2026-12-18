@@ -4,3 +4,6 @@ __pycache__/
 .env
 *.sqlite3
 .vs/
+node_modules/
+frontend/node_modules/
+study_portal/django database.txt

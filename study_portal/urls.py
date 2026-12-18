@@ -1,3 +1,4 @@
+
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -9,14 +10,17 @@ urlpatterns = [
     # Admin Panel
     path('api/admin/', include('adminpanel.urls')),
 
-    # Materials API
+    # Materials
     path('api/materials/', include('materials.urls')),
 
     # Student Panel
     path('api/student/', include('studentpanel.urls')),
 
-    # Accounts
+    # HTML Authentication
     path('accounts/', include('accounts.urls')),
+
+    # React Authentication API
+    path('api/accounts/', include('accounts.urls')),
 ]
 
 if settings.DEBUG:
