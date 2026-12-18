@@ -1,8 +1,16 @@
+
+import json
+
 from django.shortcuts import render, redirect
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+
+
+# HTML Authentication Views
 
 def register_view(request):
     if request.method == 'POST':
@@ -26,11 +34,11 @@ def register_view(request):
             password=password,
             first_name=student_name
         )
-        user.save()
         messages.success(request, "Registration successful! Please login.")
         return redirect('login')
 
     return render(request, 'accounts/register.html')
+
 
 def login_view(request):
     if request.method == 'POST':
@@ -41,15 +49,124 @@ def login_view(request):
         if user is not None:
             login(request, user)
             return redirect('profile')
-        else:
-            messages.error(request, "Invalid username or password!")
+
+        messages.error(request, "Invalid username or password!")
 
     return render(request, 'accounts/login.html')
+
 
 def logout_view(request):
     logout(request)
     return redirect('login')
 
+
 @login_required(login_url='login')
 def profile_view(request):
     return render(request, 'accounts/profile.html')
+
+
+# React API Authentication Views
+
+@csrf_exempt
+def api_register(request):
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+        except json.JSONDecodeError:
+            return JsonResponse({'error': 'Invalid JSON'}, status=400)
+
+        username = data.get('username')
+        password = data.get('password')
+
+        if not username or not password:
+            return JsonResponse(
+                {'error': 'Username and password are required'},
+                status=400
+            )
+
+        if User.objects.filter(username=username).exists():
+            return JsonResponse(
+                {'error': 'Username already exists'},
+                status=400
+            )
+
+        user = User.objects.create_user(
+            username=username,
+            email=data.get('email', ''),
+            first_name=data.get('first_name', ''),
+            password=password
+        )
+
+        return JsonResponse({
+            'status': 'OK',
+            'message': 'User registered successfully',
+            'id': user.id,
+            'username': user.username,
+            'is_staff': user.is_staff
+        }, status=201)
+
+    return JsonResponse(
+        {'error': 'Only POST method allowed'},
+        status=405
+    )
+
+
+@csrf_exempt
+def api_login(request):
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+        except json.JSONDecodeError:
+            return JsonResponse({'error': 'Invalid JSON'}, status=400)
+
+        user = authenticate(
+            username=data.get('username'),
+            password=data.get('password')
+        )
+
+        if user is not None:
+            login(request, user)
+            return JsonResponse({
+                'status': 'OK',
+                'message': 'Login successful',
+                'username': user.username,
+                'is_staff': user.is_staff
+            }, status=200)
+
+        return JsonResponse(
+            {'error': 'Invalid username or password'},
+            status=401
+        )
+
+    return JsonResponse(
+        {'error': 'Only POST method allowed'},
+        status=405
+    )
+
+
+def api_profile(request):
+    if request.user.is_authenticated:
+        return JsonResponse({
+            'id': request.user.id,
+            'username': request.user.username,
+            'email': request.user.email,
+            'first_name': request.user.first_name,
+            'is_staff': request.user.is_staff
+        }, status=200)
+
+    return JsonResponse({'error': 'Not logged in'}, status=401)
+
+
+@csrf_exempt
+def api_logout(request):
+    if request.method == 'POST':
+        logout(request)
+        return JsonResponse({
+            'status': 'OK',
+            'message': 'Logged out successfully'
+        }, status=200)
+
+    return JsonResponse(
+        {'error': 'Only POST method allowed'},
+        status=405
+    )
