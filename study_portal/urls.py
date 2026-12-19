@@ -21,6 +21,9 @@ urlpatterns = [
 
     # React Authentication API
     path('api/accounts/', include('accounts.urls')),
+
+    # Extras API
+    path('api/extras/', include('extras.urls')),
 ]
 
 if settings.DEBUG:

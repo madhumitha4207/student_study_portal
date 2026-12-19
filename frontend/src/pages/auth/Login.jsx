@@ -19,11 +19,7 @@ function Login({ setUser }) {
         password,
       });
 
-      const userData = res.data.user || {
-        username,
-        is_staff: res.data.is_staff || false,
-        token: res.data.token,
-      };
+      const userData = res.data;
 
       localStorage.setItem('user', JSON.stringify(userData));
       setUser(userData);

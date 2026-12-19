@@ -1,3 +1,4 @@
+
 import { NavLink, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 
@@ -6,7 +7,7 @@ function Sidebar({ user, setUser }) {
 
   const handleLogout = async () => {
     try {
-      await api.post('/api/accounts/logout/');
+      await api.post('/accounts/api/logout/');
     } catch (err) {
       console.error('Logout error:', err);
     } finally {
@@ -20,23 +21,45 @@ function Sidebar({ user, setUser }) {
     <aside className="sidebar">
       <div>
         <div className="sidebar-logo">Study Portal</div>
+
         <nav className="sidebar-links">
           {user?.is_staff ? (
             <>
-              <NavLink to="/admin" className="sidebar-link">Admin Dashboard</NavLink>
-              <NavLink to="/materials" className="sidebar-link">Manage Materials</NavLink>
+              <NavLink to="/admin" className="sidebar-link">
+                Admin Dashboard
+              </NavLink>
+
+              <NavLink to="/materials" className="sidebar-link">
+                Manage Materials
+              </NavLink>
+
+              <NavLink to="/extras" className="sidebar-link">
+                Bookmarks & Requests
+              </NavLink>
             </>
           ) : (
             <>
-              <NavLink to="/student" className="sidebar-link">Dashboard</NavLink>
-              <NavLink to="/materials" className="sidebar-link">Study Materials</NavLink>
-              <NavLink to="/extras" className="sidebar-link">Bookmarks & Requests</NavLink>
+              <NavLink to="/student" className="sidebar-link">
+                Dashboard
+              </NavLink>
+
+              <NavLink to="/materials" className="sidebar-link">
+                Study Materials
+              </NavLink>
+
+              <NavLink to="/extras" className="sidebar-link">
+                Bookmarks & Requests
+              </NavLink>
             </>
           )}
         </nav>
       </div>
 
-      <button onClick={handleLogout} className="btn-mint" style={{ width: '100%' }}>
+      <button
+        onClick={handleLogout}
+        className="btn-mint"
+        style={{ width: '100%' }}
+      >
         Log out
       </button>
     </aside>

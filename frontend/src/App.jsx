@@ -1,5 +1,5 @@
-
 import { useState, useEffect } from 'react';
+import AdminDashboard from './pages/AdminDashboard';
 import {
   BrowserRouter as Router,
   Routes,
@@ -22,9 +22,14 @@ import MaterialDetails from './pages/student/MaterialDetails';
 
 import MaterialsPage from './pages/materials/MaterialsPage';
 
+import Extras from './pages/extras/Extras';
+
 import './styles/themes.css';
 import './styles/student.css';
 
+import './index.css';
+
+// Placeholder page for modules not yet implemented
 const PlaceholderPage = ({ title }) => (
   <div className="card">
     <h2>{title}</h2>
@@ -34,6 +39,7 @@ const PlaceholderPage = ({ title }) => (
   </div>
 );
 
+// Common application layout
 function AppLayout({
   user,
   setUser,
@@ -64,6 +70,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Restore logged-in user
   useEffect(() => {
     try {
       const saved = localStorage.getItem('user');
@@ -80,12 +87,14 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* Authentication */}
+
+        {/* Login */}
         <Route
           path="/login"
           element={<Login setUser={setUser} />}
         />
 
+        {/* Register */}
         <Route
           path="/register"
           element={<Register />}
@@ -95,7 +104,7 @@ function App() {
         <Route
           path="/student"
           element={
-            <ProtectedRoute user={user}>
+            <ProtectedRoute user={user} requiredRole="student">
               <AppLayout
                 user={user}
                 setUser={setUser}
@@ -112,7 +121,7 @@ function App() {
         <Route
           path="/student/subjects"
           element={
-            <ProtectedRoute user={user}>
+            <ProtectedRoute user={user} requiredRole="student">
               <AppLayout
                 user={user}
                 setUser={setUser}
@@ -128,7 +137,7 @@ function App() {
         <Route
           path="/student/subjects/:id"
           element={
-            <ProtectedRoute user={user}>
+            <ProtectedRoute user={user} requiredRole="student">
               <AppLayout
                 user={user}
                 setUser={setUser}
@@ -145,7 +154,7 @@ function App() {
         <Route
           path="/student/semesters"
           element={
-            <ProtectedRoute user={user}>
+            <ProtectedRoute user={user} requiredRole="student">
               <AppLayout
                 user={user}
                 setUser={setUser}
@@ -162,7 +171,7 @@ function App() {
         <Route
           path="/student/materials"
           element={
-            <ProtectedRoute user={user}>
+            <ProtectedRoute user={user} requiredRole="student">
               <AppLayout
                 user={user}
                 setUser={setUser}
@@ -175,10 +184,11 @@ function App() {
           }
         />
 
+        {/* Material Details */}
         <Route
           path="/student/materials/:id"
           element={
-            <ProtectedRoute user={user}>
+            <ProtectedRoute user={user} requiredRole="student">
               <AppLayout
                 user={user}
                 setUser={setUser}
@@ -219,20 +229,20 @@ function App() {
         <Route
           path="/admin"
           element={
-            <ProtectedRoute user={user}>
+            <ProtectedRoute user={user} requiredRole="admin">
               <AppLayout
                 user={user}
                 setUser={setUser}
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
               >
-                <PlaceholderPage title="Admin Dashboard" />
+                <AdminDashboard />
               </AppLayout>
             </ProtectedRoute>
           }
         />
 
-        {/* Student Engagement */}
+        {/* Student Engagement - Extras Module */}
         <Route
           path="/extras"
           element={
@@ -243,7 +253,7 @@ function App() {
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
               >
-                <PlaceholderPage title="Bookmarks & Requests" />
+                <Extras />
               </AppLayout>
             </ProtectedRoute>
           }
@@ -263,6 +273,7 @@ function App() {
             />
           }
         />
+
       </Routes>
     </Router>
   );
